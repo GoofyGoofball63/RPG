@@ -33,8 +33,16 @@ public static class Messages
 
     // Gegner
     public static string EnemyStats(string name, int level, int health, int maxHealth) => $"{name}, {level}, Leben: {health} / {maxHealth}";
+    public static string EnemyIntroduction(string name, int level, int health) => $"Vor dir steht ein {name}, mit dem Level {level}, und {health} Trefferpunkten";
 
     // Items
     public static string ItemUsed(string itemName) => $"{itemName} wurde verwendet";
     public static string ItemInfo(string itemName, int weight) => $"{itemName}, Gewicht: {weight}";
+
+    //Tutorial
+    public static string BattleIntroduction = "Willkommen im Tutorial, hier lernst du den Grundlegenden Ablauf eines Kampfes";
+    public static string ControlExplanationMenu = "Mit [s] kannst du dir jederzeit die Steuerung ansehen";
+
+    //Controls
+    public static string Controls = "Test"; //lists the available controls (empty for now)
 }
