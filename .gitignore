@@ -1,0 +1,28 @@
+## 💡 Standard .NET/C# Dateien
+# Temporäre und Build-Ordner
+[Dd]ebug/
+[Rr]elease/
+**/bin/
+**/obj/
+
+# NuGet-Pakete und Restore-Dateien
+*.nupkg
+*.suo
+*.user
+
+# Metadaten und Logs
+*.log
+*.trx
+*.pfx
+
+# --- JETBRAINS RIDER / IDE SPECIFIC ---
+# Verzeichnisse für JetBrains IDEs (Rider, IntelliJ, etc.)
+# Diese enthalten benutzerspezifische Einstellungen, lokale Verläufe, etc.
+.idea/
+.vs/
+
+# --- BETRIEBSSYSTEM-SPEZIFISCHE DATEIEN ---
+# MacOS
+.DS_Store
+# Windows
+Thumbs.db

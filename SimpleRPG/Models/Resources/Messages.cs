@@ -1,0 +1,40 @@
+using SimpleRPG.Models.Characters;
+
+namespace SimpleRPG.Models.Resources;
+
+public static class Messages
+{
+    // Allgemein
+    public const string InvalidInput = "Ungültige Eingabe";
+    public static string NotValid(string? input) => $"{input} ist keine gültige Eingabe";
+
+    // Spielstart / Charaktererstellung
+    public const string Welcome = "Willkommen :) \nErstelle zuerst deinen Character";
+    public const string EnterHeroName = "Gib einen Namen für deinen Helden ein...";
+    public static string ChooseClass(string name) => $"Wähle eine Klasse für {name}... (Mage, Fighter)";
+    public static string ClassSelected(HeroClass c, string name) => $"{c} wurde als Klasse für deinen Character {name} ausgewählt";
+
+    // Waffen
+    public const string ChooseStartWeapon = "Wähle eine Startwaffe aus...";
+    public const string NoWeaponEquipped = "Keine Waffe angelegt";
+    public static string WeaponOption(int number, string name, int damage) => $"Waffe {number}: {name}, {damage}";
+
+    // Charakter
+    public static string CharacterStats(string name, int level, int currentHealth, int maxHealth, int experience) =>
+        $"Name: {name}\nLevel: {level}\nCurrentHealth: {currentHealth}\nMaxHealth: {maxHealth}\nExperience: {experience}";
+    public static string EquippedWeaponStats(string? weaponName, int? weaponDamage) =>
+        $"EquippedWeapon: {weaponName} \n EquippedWeaponDMG: {weaponDamage}";
+    public static string AttributeStats(int intelligence, int strength) => $"Int: {intelligence} \n Str: {strength}";
+    public static string Introduction(string name, int level, int maxHealth, string? weaponName) =>
+        $"Ich bin {name} und bin ein Stufe {level}-Charakter. Mit {maxHealth}LP. Außerdem habe ich ein/en {weaponName}";
+    public static string ClassIntroduction(HeroClass heroClass) => $"Ich bin ein {heroClass}";
+    public static string ArmorStats(int armor) => $"Armor: {armor}";
+    public static string ManaStats(int maxMana, int mana) => $"MaxMana: {maxMana} \n Mana: {mana}";
+
+    // Gegner
+    public static string EnemyStats(string name, int level, int health, int maxHealth) => $"{name}, {level}, Leben: {health} / {maxHealth}";
+
+    // Items
+    public static string ItemUsed(string itemName) => $"{itemName} wurde verwendet";
+    public static string ItemInfo(string itemName, int weight) => $"{itemName}, Gewicht: {weight}";
+}
