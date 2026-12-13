@@ -7,17 +7,15 @@ public class Controls
 {
     private List<string> GlobalInputs;
     private Character Player { get; set; }
-    private Enemy Enemy { get; set; }
 
-    public Controls(Character player, Enemy enemy)
+    public Controls(Character player)
     {
         GlobalInputs = new List<string>();
         GlobalInputs.AddRange("s", "stats");
         Player = player;
-        Enemy = enemy;
     }
 
-    public string Listener(List<string> specificInputs)
+    public string Listener(List<string> specificInputs, string specificText)
     {
         while (true)
         {
@@ -28,7 +26,7 @@ public class Controls
                 switch (input)
                 {
                     case "s":
-                        ShowControls();
+                        ShowControls(specificText);
                         break;
                     case "stats":
                         ShowStats();
@@ -46,10 +44,11 @@ public class Controls
         }
     }
 
-    private void ShowControls()
+    private void ShowControls(string specificText)
     {
         Console.WriteLine();
         Console.WriteLine(Messages.Controls);
+        Console.WriteLine(specificText);
     }
 
     private void ShowStats()

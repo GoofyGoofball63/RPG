@@ -23,7 +23,7 @@ public class Battle
     {
         IsPlayerTurn = true;
 
-        Controls controls = new Controls(Player, Enemy);
+        Controls controls = new Controls(Player);
 
         Console.Clear();
         Console.WriteLine(Messages.BattleIntroduction);
@@ -31,7 +31,7 @@ public class Battle
         Console.WriteLine(Messages.EnemyIntroduction(Enemy.Name, Enemy.Level, Enemy.MaxHealth));
         Console.WriteLine();
         Console.WriteLine(Messages.ControlExplanationMenu);
-        string input = controls.Listener(SpecificInputs);
+        string input = controls.Listener(SpecificInputs, Messages.BattleSpecificInputs);
 
         HandlePlayerAction(input);
     }
