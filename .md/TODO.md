@@ -2,34 +2,30 @@
 
 ## Steuerung (`Controls`)
 
-- [ ] `[S]` soll neben den globalen auch die **aktuell gültigen spezifischen Eingaben** anzeigen
-  - [ ] Spezifische Eingaben als `Dictionary<string, string>` übergeben (Taste → Beschreibung) statt als `List<string>`
-  - [ ] In `Listener` mit `ContainsKey` prüfen
-  - [ ] Dictionary an `ShowControls` weiterreichen und mit `foreach` ausgeben
-  - [ ] Optional: `GlobalInputs` ebenfalls als Dictionary, dann fällt `Messages.Controls` weg
-- [ ] `Enemy` aus `Controls` entfernen (wird nicht benutzt)
-- [ ] Danach `Messages.BattleSpecificInputs` entfernen (wird durch das Dictionary ersetzt)
+- [x] `[S]` zeigt neben den globalen auch die **aktuell gültigen spezifischen Eingaben** an (umgesetzt über einen Hilfetext, den der Aufrufer an `Listener` übergibt)
+- [x] `Enemy` aus `Controls` entfernen
+- [ ] Optional: Hilfetext-Parameter von `Listener` mit Standardwert versehen, damit Aufrufer ohne spezifische Steuerung ihn weglassen können
+- [ ] Später, wenn es mehr Eingaben gibt: Taste und Beschreibung gemeinsam speichern (z. B. `Dictionary<string, string>`), damit sie nicht an zwei Stellen gepflegt werden müssen
 
 ## Gegner (`Enemy`)
 
-- [ ] Gegner muss angreifen können
-  - Entscheidung: gemeinsame Basis (abstrakte Klasse/Interface) für `Character` und `Enemy` **oder** eigene `Attack(Character target)`-Methode in `Enemy`
-- [ ] Schaden des Gegners festlegen (Balancing, z. B. abhängig vom Level)
+- [x] Gegner kann angreifen (`Attack(Character)`, gibt den Schaden zurück)
+- [x] Schaden des Gegners festlegen (zufällig `Level − 1` bis `Level + 1`, bei Level 1 nur 1–2)
 
 ## Fight Loop (`Battle`)
 
-- [ ] `IsAlive`-Abfrage für `Character` und `Enemy`
-- [ ] Schleife: läuft, solange Spieler **und** Gegner leben
-- [ ] Spielerzug: Aktionen anzeigen → `Listener` → `HandlePlayerAction`
-- [ ] Gegnerzug: Gegner greift automatisch an
-- [ ] `IsPlayerTurn` nach jedem Zug umschalten (wird bisher nur gesetzt, nie gelesen)
-- [ ] Nach jedem Angriff prüfen, ob jemand gestorben ist (toter Gegner darf nicht mehr zuschlagen)
-- [ ] Nach der Schleife: Sieger ermitteln und ausgeben
-- [ ] Optional: `Start()`/`Tutorial()` gibt zurück, ob der Spieler gewonnen hat
+- [x] `IsAlive` für `Character` und `Enemy`
+- [x] Schleife: läuft, solange Spieler **und** Gegner leben
+- [x] Spielerzug: `Listener` → `HandlePlayerAction`
+- [x] Spieler beginnt, Züge wechseln über `IsPlayerTurn`
+- [ ] Gegnerzug: `Enemy.Attack(Player)` im `else`-Zweig aufrufen und Schaden ausgeben
+- [ ] Nach der Schleife: Sieger ausgeben (Bedingung lässt sich auf `if (Player.IsAlive)` vereinfachen)
+- [ ] Optional: `IsPlayerTurn` mit einer Zeile und `!` umschalten statt in beiden Zweigen
+- [ ] Optional: `Tutorial()` gibt zurück, ob der Spieler gewonnen hat
 
 ## Kampfaktionen
 
-- [ ] Angriff: angerichteten Schaden anzeigen (`DealDamage` gibt dafür den Schaden zurück statt `void`)
+- [ ] Angriff des Spielers: angerichteten Schaden anzeigen (`DealDamage` gibt dafür den Schaden zurück statt `void`)
 - [ ] Item benutzen als spezifische Eingabe
   - [ ] Inventar anzeigen und Index abfragen
   - [ ] Ungültigen Index abfangen (`UseItem` wirft sonst eine Exception)
@@ -37,7 +33,6 @@
 ## Tutorial
 
 - [ ] Kampfaktionen vor der ersten Eingabe anzeigen (z. B. `[A]: Gegner angreifen`)
-- [ ] Tutorial bis zum Ende des Kampfes durchlaufen lassen (aktuell nur ein Zug)
 - [ ] Abschlussnachricht bei Sieg/Niederlage
 - [ ] Optional: Belohnung nach Sieg (`GetExperience`)
 
@@ -47,7 +42,9 @@
 - [ ] Ablauf nach dem Tutorial festlegen (nächster Kampf, Game Over, Beenden)
 - [ ] `Console.ReadLine()` am Ende von `StartTutorial` ersetzen, sobald es einen echten Ablauf gibt
 
-## Aufräumen
+## Fehler / Aufräumen
 
+- [ ] `Messages.PlayerTakeDamage`: `()` hinter `GetCurrentHealth` und `GetMaxHealth` ergänzen (sonst wird statt der Zahl der Methodentyp ausgegeben)
+- [ ] Tippfehler `TutorialIntrdouction` → `TutorialIntroduction`
 - [ ] Einträge in `Messages` von `static string` auf `const string` umstellen (`BattleIntroduction`, `ControlExplanationMenu`, `Controls`, `BattleSpecificInputs`)
 - [ ] Überflüssiges `$` bei `BattleSpecificInputs` entfernen

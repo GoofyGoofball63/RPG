@@ -15,6 +15,7 @@ public abstract class Character
     protected Stats CharacterStats { get; }
     protected HeroClass HeroClass { get; set; }
     public List<IUsableItem> Inventory { get; protected set; }
+    public bool IsAlive => CurrentHealth > 0;
 
     protected Character(string name, Weapon? weapon, HeroClass heroClass)
     {
@@ -36,7 +37,7 @@ public abstract class Character
         {
             IUsableItem item = Inventory[index];
             item.Use(target);
-            Inventory.RemoveAt(index);   
+            Inventory.RemoveAt(index);
         }
         else
         {
@@ -88,7 +89,10 @@ public abstract class Character
     public virtual void TakeDamage(int amount)
     {
         CurrentHealth -= amount;
-        if (CurrentHealth < 0) CurrentHealth = 0;
+        if (CurrentHealth < 0)
+        {
+            CurrentHealth = 0;
+        }
     }
 
     public void Heal(int amount)
@@ -125,7 +129,7 @@ public abstract class Character
             return Messages.NoWeaponEquipped;
         }
     }
-    
+
     public int GetMaxHealth()
     {
         return MaxHealth;

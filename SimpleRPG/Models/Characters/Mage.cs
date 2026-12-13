@@ -49,7 +49,7 @@ public class Mage : Character
     //TODO: Balancing
     public override void TakeDamage(int amount)
     {
-        amount = amount + 3; //Random Wert passt scho
+        amount = amount + 2; //Random Wert passt scho
 
         if (CurrentHealth - amount < 0)
         {

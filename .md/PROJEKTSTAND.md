@@ -9,7 +9,7 @@ Diese Datei beschreibt, was das Projekt **im Moment** enthält und kann. Offene 
 - **Projekte:**
   - `SimpleRPG`: das Spiel
   - `SimpleRPG.Tests`: Unit-Tests mit xUnit
-- **Umfang:** 18 C#-Dateien im Spielprojekt, 846 Zeilen (473 ohne Leerzeilen, Kommentare und reine Klammerzeilen)
+- **Umfang:** 18 C#-Dateien im Spielprojekt, 891 Zeilen (493 ohne Leerzeilen, Kommentare und reine Klammerzeilen)
 
 ## Spielablauf
 
@@ -20,7 +20,10 @@ Diese Datei beschreibt, was das Projekt **im Moment** enthält und kann. Offene 
    - Startwaffe aus 5 zufällig erzeugten Waffen wählen (Schaden 1–3)
 3. **Tutorial-Kampf** (`Battle.Tutorial()`):
    - Ein Gegner der Stufe 1 wird erzeugt und vorgestellt
-   - Der Spieler macht **einen** Zug: Mit `a` greift er an, danach wird die verbleibende Lebensenergie des Gegners angezeigt
+   - Kampfschleife, solange Spieler und Gegner leben (`IsAlive`); Spieler und Gegner sind abwechselnd am Zug, der Spieler beginnt
+   - Spielerzug: Mit `a` greift er an, danach wird die verbleibende Lebensenergie des Gegners angezeigt
+   - Gegnerzug: Der Gegner tut noch nichts, der Zug geht direkt an den Spieler zurück
+   - Nach dem Kampf gibt es noch keine Sieg- oder Niederlage-Ausgabe
    - Danach wartet das Spiel auf Enter und endet
 
 ## Steuerung (`Controls`)
@@ -29,17 +32,18 @@ Diese Datei beschreibt, was das Projekt **im Moment** enthält und kann. Offene 
 
 | Eingabe | Art | Wirkung |
 |---|---|---|
-| `s` | global | Zeigt die globalen Steuerungsbefehle an |
+| `s` | global | Zeigt die globalen und die aktuell gültigen spezifischen Steuerungsbefehle an |
 | `stats` | global | Zeigt die Werte des Spielercharakters an |
 | `a` | spezifisch (Kampf) | Greift den Gegner an |
 
-Globale Eingaben werden in `Controls` selbst behandelt. Spezifische Eingaben übergibt die aufrufende Klasse als Liste, und `Listener` gibt sie an sie zurück. Bei allen anderen Eingaben erscheint „Ungültige Eingabe“ und die Abfrage wiederholt sich.
+Globale Eingaben werden in `Controls` selbst behandelt. Die aufrufende Klasse übergibt die erlaubten spezifischen Eingaben als Liste und dazu einen Hilfetext, den `[S]` mit anzeigt. Spezifische Eingaben gibt `Listener` an den Aufrufer zurück. Bei allen anderen Eingaben erscheint „Ungültige Eingabe“ und die Abfrage wiederholt sich.
 
 ## Charaktere
 
 ### `Character` (abstrakt)
 Gemeinsame Basis für die Heldenklassen:
 - Name, Level, aktuelle und maximale Lebensenergie, Erfahrung
+- `IsAlive`: lebt, solange die Lebensenergie über 0 ist
 - Ausgerüstete Waffe, Attribute (`Stats`), Klasse (`HeroClass`), Inventar
 - Schaden nehmen, heilen, Waffe ausrüsten, Gegner angreifen
 - Erfahrung sammeln mit automatischem Levelaufstieg (Werte und Lebensenergie werden dabei neu berechnet und aufgefüllt)
@@ -54,7 +58,7 @@ Gemeinsame Basis für die Heldenklassen:
 ### `Mage`
 - Zusätzliche Werte: Mana und max. Mana (`Level × 10`)
 - Max. Lebensenergie: `Level × 6 + Intelligenz`
-- Nimmt **3 Schaden mehr**
+- Nimmt **2 Schaden mehr**
 
 Bei beiden Klassen ist der Angriffsschaden `Waffenschaden + Level`.
 
@@ -66,7 +70,9 @@ Bei beiden Klassen ist der Angriffsschaden `Waffenschaden + Level`.
 - Eigenständige Klasse, erbt **nicht** von `Character`
 - Zufälliger Name aus Präfix und Suffix (z. B. „Sumpfratte“)
 - Lebensenergie: `Level × 5`
-- Kann Schaden nehmen, aber nicht selbst angreifen
+- `IsAlive`: lebt, solange die Lebensenergie über 0 ist
+- Kann Schaden nehmen
+- `Attack(Character)`: verursacht zufälligen Schaden von `Level − 1` bis `Level + 1` (bei Level 1: 1 oder 2) und gibt den Wert zurück. Die Klassen-Regeln von Fighter und Mage greifen dabei. Die Methode wird im Kampf noch nicht aufgerufen.
 
 ## Waffen
 

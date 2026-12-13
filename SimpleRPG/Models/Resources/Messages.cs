@@ -49,4 +49,5 @@ public static class Messages
     //Battle
     public static string BattleSpecificInputs = $"[A]: Gegner angreifen";
     public static string DealDamage(Enemy enemy) => $"Du hast {enemy.Name} angegriffen.\n{enemy.Name} hat noch {enemy.Health}/{enemy.MaxHealth}LP";
+    public static string PlayerTakeDamage(int amount, Enemy enemy, Character player) => $"Du wurdest von {enemy.Name} angegriffen und hast {amount} schaden genommen ({player.GetCurrentHealth}/{player.GetMaxHealth}LP verbleibend)";
 }

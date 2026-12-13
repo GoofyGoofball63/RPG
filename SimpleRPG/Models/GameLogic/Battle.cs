@@ -22,18 +22,43 @@ public class Battle
     public void Tutorial()
     {
         IsPlayerTurn = true;
-
+        TutorialIntrdouction();
         Controls controls = new Controls(Player);
 
+        while (Player.IsAlive && Enemy.IsAlive)
+        {
+            if (IsPlayerTurn)
+            {
+                string input = controls.Listener(SpecificInputs, Messages.BattleSpecificInputs);
+                HandlePlayerAction(input);
+                IsPlayerTurn = false;
+            }
+            else
+            {
+                //Enemy do stuff
+
+                IsPlayerTurn = true;
+            }
+        }
+
+        if (Player.IsAlive && Enemy.IsAlive == false)
+        {
+            //Player wins
+        }
+        else
+        {
+            //Enemy wins
+        }
+    }
+
+    private void TutorialIntrdouction()
+    {
         Console.Clear();
         Console.WriteLine(Messages.BattleIntroduction);
         Console.WriteLine();
         Console.WriteLine(Messages.EnemyIntroduction(Enemy.Name, Enemy.Level, Enemy.MaxHealth));
         Console.WriteLine();
         Console.WriteLine(Messages.ControlExplanationMenu);
-        string input = controls.Listener(SpecificInputs, Messages.BattleSpecificInputs);
-
-        HandlePlayerAction(input);
     }
 
     private void HandlePlayerAction(string input)

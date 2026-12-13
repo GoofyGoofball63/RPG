@@ -16,6 +16,7 @@ public class Enemy
     public int Level { get; private set; }
     public int MaxHealth { get; private set; }
     public int Health { get; private set; }
+    public bool IsAlive => Health > 0;
 
     public Enemy(int level)
     {
@@ -48,5 +49,21 @@ public class Enemy
         {
             Health -= amount;
         }
+    }
+
+    public int Attack(Character player)
+    {
+        int amount;
+
+        if (Level == 1)
+        {
+            amount = Random.Shared.Next(Level, Level + 2);
+        }
+        else
+        {
+            amount = Random.Shared.Next(Level - 1, Level + 2);
+        }
+        player.TakeDamage(amount);
+        return amount;
     }
 }
