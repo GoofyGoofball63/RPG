@@ -23,13 +23,13 @@ public static class Messages
     public static string CharacterStats(string name, int level, int currentHealth, int maxHealth, int experience) =>
         $"Name: {name}\nLevel: {level}\nCurrentHealth: {currentHealth}\nMaxHealth: {maxHealth}\nExperience: {experience}";
     public static string EquippedWeaponStats(string? weaponName, int? weaponDamage) =>
-        $"EquippedWeapon: {weaponName} \n EquippedWeaponDMG: {weaponDamage}";
-    public static string AttributeStats(int intelligence, int strength) => $"Int: {intelligence} \n Str: {strength}";
+        $"EquippedWeapon: {weaponName}\nEquippedWeaponBaseDMG: {weaponDamage}";
+    public static string AttributeStats(int intelligence, int strength) => $"Int: {intelligence}\nStr: {strength}";
     public static string Introduction(string name, int level, int maxHealth, string? weaponName) =>
         $"Ich bin {name} und bin ein Stufe {level}-Charakter. Mit {maxHealth}LP. Außerdem habe ich ein/en {weaponName}";
     public static string ClassIntroduction(HeroClass heroClass) => $"Ich bin ein {heroClass}";
     public static string ArmorStats(int armor) => $"Armor: {armor}";
-    public static string ManaStats(int maxMana, int mana) => $"MaxMana: {maxMana} \n Mana: {mana}";
+    public static string ManaStats(int maxMana, int mana) => $"MaxMana: {maxMana}\nMana: {mana}";
 
     // Gegner
     public static string EnemyStats(string name, int level, int health, int maxHealth) => $"{name}, {level}, Leben: {health} / {maxHealth}";
@@ -41,8 +41,12 @@ public static class Messages
 
     //Tutorial
     public static string BattleIntroduction = "Willkommen im Tutorial, hier lernst du den Grundlegenden Ablauf eines Kampfes";
-    public static string ControlExplanationMenu = "Mit [s] kannst du dir jederzeit die Steuerung ansehen";
+    public static string ControlExplanationMenu = "Mit [S] kannst du dir jederzeit die Steuerung ansehen";
 
     //Controls
-    public static string Controls = "Test"; //lists the available controls (empty for now)
+    public static string Controls = "[S]: Steuerung anzeigen\n[STATS]: Character Statistiken anzeigen\n";
+
+    //Battle
+    public static string BattleSpecificInputs = $"[A]: Gegner angreifen";
+    public static string DealDamage(Enemy enemy) => $"Du hast {enemy.Name} angegriffen.\n{enemy.Name} hat noch {enemy.Health}/{enemy.MaxHealth}LP";
 }

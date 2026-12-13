@@ -1,3 +1,4 @@
+using SimpleRPG.Models.Characters;
 using SimpleRPG.Models.Resources;
 
 namespace SimpleRPG.Models.GameLogic;
@@ -5,11 +6,15 @@ namespace SimpleRPG.Models.GameLogic;
 public class Controls
 {
     private List<string> GlobalInputs;
+    private Character Player { get; set; }
+    private Enemy Enemy { get; set; }
 
-    public Controls()
+    public Controls(Character player, Enemy enemy)
     {
         GlobalInputs = new List<string>();
-        GlobalInputs.AddRange("s");
+        GlobalInputs.AddRange("s", "stats");
+        Player = player;
+        Enemy = enemy;
     }
 
     public string Listener(List<string> specificInputs)
@@ -24,6 +29,9 @@ public class Controls
                 {
                     case "s":
                         ShowControls();
+                        break;
+                    case "stats":
+                        ShowStats();
                         break;
                 }
             }
@@ -40,6 +48,13 @@ public class Controls
 
     private void ShowControls()
     {
+        Console.WriteLine();
         Console.WriteLine(Messages.Controls);
+    }
+
+    private void ShowStats()
+    {
+        Console.WriteLine();
+        Player.PrintStats();
     }
 }

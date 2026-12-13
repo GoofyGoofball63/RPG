@@ -16,14 +16,14 @@ public class Battle
         Enemy = enemy;
 
         SpecificInputs = new List<string>();
-        SpecificInputs.AddRange("b");
+        SpecificInputs.AddRange("a");
     }
 
     public void Tutorial()
     {
         IsPlayerTurn = true;
 
-        Controls controls = new Controls();
+        Controls controls = new Controls(Player, Enemy);
 
         Console.Clear();
         Console.WriteLine(Messages.BattleIntroduction);
@@ -32,5 +32,24 @@ public class Battle
         Console.WriteLine();
         Console.WriteLine(Messages.ControlExplanationMenu);
         string input = controls.Listener(SpecificInputs);
+
+        HandlePlayerAction(input);
+    }
+
+    private void HandlePlayerAction(string input)
+    {
+        switch (input)
+        {
+            case "a":
+                Attack();
+                break;
+        }
+    }
+
+    private void Attack()
+    {
+        Player.DealDamage(Enemy);
+        Console.WriteLine();
+        Console.WriteLine(Messages.DealDamage(Enemy));
     }
 }
