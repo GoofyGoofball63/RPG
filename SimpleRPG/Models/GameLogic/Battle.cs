@@ -35,7 +35,9 @@ public class Battle
             }
             else
             {
-                //Enemy do stuff
+                Enemy.Attack(Player);
+                Console.WriteLine();
+                Console.WriteLine(Messages.PlayerTakeDamage(Enemy.GetAttackDamage(), Enemy, Player));
 
                 IsPlayerTurn = true;
             }
@@ -43,11 +45,11 @@ public class Battle
 
         if (Player.IsAlive && Enemy.IsAlive == false)
         {
-            //Player wins
+            Console.WriteLine(Messages.TutorialWin(Enemy));
         }
         else
         {
-            //Enemy wins
+            Console.WriteLine(Messages.GameOver);
         }
     }
 
@@ -57,6 +59,8 @@ public class Battle
         Console.WriteLine(Messages.BattleIntroduction);
         Console.WriteLine();
         Console.WriteLine(Messages.EnemyIntroduction(Enemy.Name, Enemy.Level, Enemy.MaxHealth));
+        Console.WriteLine();
+        Console.WriteLine(Messages.BattleExplanation);
         Console.WriteLine();
         Console.WriteLine(Messages.ControlExplanationMenu);
     }

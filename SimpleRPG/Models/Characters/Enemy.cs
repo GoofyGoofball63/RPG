@@ -66,4 +66,19 @@ public class Enemy
         player.TakeDamage(amount);
         return amount;
     }
+
+    public int GetAttackDamage()
+    {
+                int amount;
+
+        if (Level == 1)
+        {
+            amount = Random.Shared.Next(Level, Level + 2);
+        }
+        else
+        {
+            amount = Random.Shared.Next(Level - 1, Level + 2);
+        }
+        return amount;
+    }
 }

@@ -21,9 +21,6 @@ public class Program
         GameManager gameManager = new GameManager();
         gameManager.GameStart();
         Console.Clear();
-        //PlayerCharacter = AskForCharacter();
-        //PlayerCharacter.IntroduceYourself();
-        //gameManager.Tutorial();
     }
 
     private void TestRun() //Only for testing purpose
