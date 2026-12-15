@@ -9,7 +9,7 @@ Diese Datei beschreibt, was das Projekt **im Moment** enthält und kann. Offene 
 - **Projekte:**
   - `SimpleRPG`: das Spiel
   - `SimpleRPG.Tests`: Unit-Tests mit xUnit
-- **Umfang:** 18 C#-Dateien im Spielprojekt, 891 Zeilen (493 ohne Leerzeilen, Kommentare und reine Klammerzeilen)
+- **Umfang:** 18 C#-Dateien im Spielprojekt, 910 Zeilen (510 ohne Leerzeilen, Kommentare und reine Klammerzeilen)
 
 ## Spielablauf
 
@@ -19,11 +19,11 @@ Diese Datei beschreibt, was das Projekt **im Moment** enthält und kann. Offene 
    - Klasse wählen: `Mage` oder `Fighter` (Groß-/Kleinschreibung egal)
    - Startwaffe aus 5 zufällig erzeugten Waffen wählen (Schaden 1–3)
 3. **Tutorial-Kampf** (`Battle.Tutorial()`):
-   - Ein Gegner der Stufe 1 wird erzeugt und vorgestellt
+   - Ein Gegner der Stufe 1 wird erzeugt und vorgestellt, danach werden der rundenbasierte Ablauf und die Taste `[S]` erklärt
    - Kampfschleife, solange Spieler und Gegner leben (`IsAlive`); Spieler und Gegner sind abwechselnd am Zug, der Spieler beginnt
    - Spielerzug: Mit `a` greift er an, danach wird die verbleibende Lebensenergie des Gegners angezeigt
-   - Gegnerzug: Der Gegner tut noch nichts, der Zug geht direkt an den Spieler zurück
-   - Nach dem Kampf gibt es noch keine Sieg- oder Niederlage-Ausgabe
+   - Gegnerzug: Der Gegner greift mit `Enemy.Attack(Player)` an, danach wird der Schaden und die verbleibende Lebensenergie des Spielers angezeigt. **Fehler:** Der angezeigte Schaden wird mit `GetAttackDamage()` neu ausgewürfelt und entspricht nicht unbedingt dem tatsächlichen Schaden; die Klassen-Regeln von Fighter und Mage sind darin auch nicht berücksichtigt.
+   - Nach dem Kampf: Bei einem Sieg erscheint „Der Gegner … ist besiegt und das Tutorial ist beendet“, sonst „Du bist gestorben“. Erfahrung gibt es noch nicht.
    - Danach wartet das Spiel auf Enter und endet
 
 ## Steuerung (`Controls`)
@@ -72,7 +72,8 @@ Bei beiden Klassen ist der Angriffsschaden `Waffenschaden + Level`.
 - Lebensenergie: `Level × 5`
 - `IsAlive`: lebt, solange die Lebensenergie über 0 ist
 - Kann Schaden nehmen
-- `Attack(Character)`: verursacht zufälligen Schaden von `Level − 1` bis `Level + 1` (bei Level 1: 1 oder 2) und gibt den Wert zurück. Die Klassen-Regeln von Fighter und Mage greifen dabei. Die Methode wird im Kampf noch nicht aufgerufen.
+- `Attack(Character)`: verursacht zufälligen Schaden von `Level − 1` bis `Level + 1` (bei Level 1: 1 oder 2) und gibt den Wert zurück. Die Klassen-Regeln von Fighter und Mage greifen dabei. Wird im Gegnerzug des Kampfes aufgerufen.
+- `GetAttackDamage()`: würfelt einen Schadenswert nach derselben Regel aus, ohne ihn zu verursachen. Wird im Kampf für die Schadensanzeige benutzt.
 
 ## Waffen
 

@@ -18,8 +18,10 @@
 - [x] Schleife: läuft, solange Spieler **und** Gegner leben
 - [x] Spielerzug: `Listener` → `HandlePlayerAction`
 - [x] Spieler beginnt, Züge wechseln über `IsPlayerTurn`
-- [ ] Gegnerzug: `Enemy.Attack(Player)` im `else`-Zweig aufrufen und Schaden ausgeben
-- [ ] Nach der Schleife: Sieger ausgeben (Bedingung lässt sich auf `if (Player.IsAlive)` vereinfachen)
+- [x] Gegnerzug: `Enemy.Attack(Player)` im `else`-Zweig aufrufen und Schaden ausgeben
+- [ ] Angezeigten Schaden im Gegnerzug korrigieren: Statt `Enemy.GetAttackDamage()` (würfelt neu) den Rückgabewert von `Enemy.Attack(Player)` ausgeben. Fighter (halber Schaden) und Mage (+2) bekommen dabei trotzdem anderen Schaden; dafür müsste `TakeDamage` den tatsächlichen Schaden zurückgeben
+- [x] Nach der Schleife: Sieger ausgeben
+- [ ] Optional: Bedingung nach der Schleife auf `if (Player.IsAlive)` vereinfachen
 - [ ] Optional: `IsPlayerTurn` mit einer Zeile und `!` umschalten statt in beiden Zweigen
 - [ ] Optional: `Tutorial()` gibt zurück, ob der Spieler gewonnen hat
 
@@ -33,7 +35,7 @@
 ## Tutorial
 
 - [ ] Kampfaktionen vor der ersten Eingabe anzeigen (z. B. `[A]: Gegner angreifen`)
-- [ ] Abschlussnachricht bei Sieg/Niederlage
+- [x] Abschlussnachricht bei Sieg/Niederlage
 - [ ] Optional: Belohnung nach Sieg (`GetExperience`)
 
 ## GameManager / Spielablauf
@@ -44,7 +46,7 @@
 
 ## Fehler / Aufräumen
 
-- [ ] `Messages.PlayerTakeDamage`: `()` hinter `GetCurrentHealth` und `GetMaxHealth` ergänzen (sonst wird statt der Zahl der Methodentyp ausgegeben)
+- [x] `Messages.PlayerTakeDamage`: `()` hinter `GetCurrentHealth` und `GetMaxHealth` ergänzen (sonst wird statt der Zahl der Methodentyp ausgegeben)
 - [ ] Tippfehler `TutorialIntrdouction` → `TutorialIntroduction`
-- [ ] Einträge in `Messages` von `static string` auf `const string` umstellen (`BattleIntroduction`, `ControlExplanationMenu`, `Controls`, `BattleSpecificInputs`)
-- [ ] Überflüssiges `$` bei `BattleSpecificInputs` entfernen
+- [ ] Einträge in `Messages` von `static string` auf `const string` umstellen (`GameOver`, `BattleIntroduction`, `ControlExplanationMenu`, `BattleExplanation`, `Controls`, `BattleSpecificInputs`)
+- [ ] Überflüssiges `$` bei `BattleSpecificInputs` und `BattleExplanation` entfernen
